@@ -1,49 +1,60 @@
-# OpportunityRadar
+# OpportunityRadar — Opportunity Discovery for Students
 
-OpportunityRadar is an OutSystems Developer Cloud (ODC) web application concept for helping University of Waterloo students discover opportunities such as events, scholarships, and hackathons.
+**OutSystems Developer Cloud · Web application · Student productivity**
 
-> **Repository scope:** This repository contains project documentation only. The ODC application model (OML), generated application source, and database contents have not been exported. Do not treat these documents as a deployable application.
+[View the development app](https://personal-kfpv7rij-dev.outsystems.app/OpportunityRadar) · [Architecture](docs/architecture.md) · [Data model](docs/data-model.md) · [Roadmap](docs/roadmap.md)
 
-## Current status
+OpportunityRadar explores a simple idea: students should not have to check dozens of websites to find scholarships, research studies, events, and career opportunities.
 
-- The existing ODC application is published at revision 2 in its Development environment.
-- Its current model contains six MainFlow screens and four application entities.
-- The app is currently a demo/sample-data application. Multi-source ingestion and source-sync infrastructure are planned, not implemented.
-- Twelve sample opportunities are defined by the bootstrap action. Successful insertion of all twelve records into the Development database has not been verified.
-- No external source API is connected.
-- Phase 1 integration-foundation changes are not present in the published model.
+## Project at a glance
 
-Tenant URLs, asset identifiers, environment configuration, credentials, and personal information are intentionally omitted.
+- **Problem:** opportunities are fragmented across university pages and organizations.
+- **Approach:** a student-focused dashboard to browse, filter, save, and track opportunities.
+- **Stack:** OutSystems Developer Cloud (ODC), server-side entities/actions, and bootstrap sample data.
+- **Status:** prototype/demo, not a verified live aggregation service.
 
-## Existing features
+### Implemented in the ODC model
 
-The current model includes:
+The current model contains six MainFlow screens and four application entities, covering:
 
-- Dashboard summaries and featured/recent opportunities
-- Opportunity discovery with search and filters
-- Opportunity detail pages and application links
-- Saved opportunities
-- Application tracking
-- A student profile
-- Demo notices warning visitors not to enter sensitive information
+- Dashboard summaries and featured or recent opportunities
+- Opportunity browsing with search and filters
+- Opportunity detail views and application links
+- Saved opportunities and application tracking
+- Student profile and demo-data notices
 
-These are model-level features; this documentation does not independently verify every runtime behavior.
+These are **model-level features**; not every end-to-end runtime workflow has been independently verified.
 
-## Technology
+## Architecture
 
-- OutSystems Developer Cloud (ODC)
-- ODC web application model and server-side entities/actions
-- ODC database and a sample-data bootstrap timer
+```text
+ODC web screens
+   |
+Navigation, search, filters, tracking
+   |
+ODC server-side actions / entities
+   |
+Sample-data bootstrap (12 defined demo opportunities)
+```
 
-There are no source integrations or API credentials in this repository.
+## Important implementation boundaries
 
-## Documentation
+This repository currently contains **documentation only**, not an exported, runnable ODC model. The published app is in the Development environment. The 12 demonstration opportunities have been defined in bootstrap logic; successful insertion of all records has not been verified.
 
-- [Architecture](docs/architecture.md)
-- [Data model](docs/data-model.md)
-- [Roadmap](docs/roadmap.md)
-- [Security](docs/security.md)
+**Not implemented yet:** live source ingestion, automatic source synchronization, integrations with GitHub/LeetCode or external opportunity APIs, and production-ready notifications. None of those capabilities are represented as finished functionality here.
 
-## Application model export
+## Engineering roadmap
 
-The available remote ODC MCP tools do not expose a download of the server-side OML model. No export was attempted, and no application source file is present here. See [Architecture](docs/architecture.md#source-and-export-boundaries) for the limitation and safe next step.
+1. Export and version the application model when the development environment supports it.
+2. Add reliable, documented data-source adapters.
+3. Deduplicate records and track provenance/last-checked timestamps.
+4. Add automated tests, error monitoring, and source freshness indicators.
+5. Add user-consented preferences and notifications with clear privacy controls.
+
+See [the roadmap](docs/roadmap.md) for more detail.
+
+## Built by
+
+[Gokul Eswaran Sabapathy](https://github.com/GokZ465) · [Portfolio](https://gokz-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/gokul465/)
+
+An independent student project; not affiliated with the University of Waterloo.
